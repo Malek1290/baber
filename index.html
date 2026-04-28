@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NQ Barber | The Art of Grooming</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Playfair+Display:italic,wght@700&family=Inter:wght@300;400;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #050505; color: #e2e8f0; overflow-x: hidden; }
+        .font-oswald { font-family: 'Oswald', sans-serif; }
+        .font-playfair { font-family: 'Playfair Display', serif; }
+        
+        /* Floating Animation for background elements */
+        .float-element { pointer-events: none; position: absolute; filter: blur(60px); border-radius: 50%; opacity: 0.15; }
+        
+        .feature-card { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .gold-gradient { background: linear-gradient(to right, #b45309, #fbbf24); background-clip: text; -webkit-text-fill-color: transparent; }
+    </style>
+</head>
+<body>
+
+    <div class="float-element w-96 h-96 bg-amber-600 top-20 -left-20"></div>
+    <div class="float-element w-80 h-80 bg-blue-900 bottom-20 -right-20"></div>
+
+    <section class="h-screen flex items-center justify-center relative overflow-hidden">
+        <div class="text-center z-10 hero-container">
+            <h1 class="text-8xl md:text-[12rem] font-black tracking-tighter leading-none opacity-0 hero-title">
+                NQ<span class="text-amber-600">.</span>B
+            </h1>
+            <p class="text-xl md:text-2xl font-light tracking-[1em] uppercase mt-4 opacity-0 hero-subtitle">Manchester Original</p>
+        </div>
+    </section>
+
+    <section class="py-32 px-6 relative" id="why-us">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row items-end justify-between mb-20 gap-8">
+                <div class="md:w-2/3">
+                    <h2 class="text-6xl md:text-8xl font-black font-oswald mb-6 reveal-type">WHY <br><span class="text-amber-600">CHOOSING US?</span></h2>
+                    <p class="text-slate-400 text-xl max-w-xl">We don't just cut hair; we curate confidence. Located in 121 Oldham St, we bring the soul of the Northern Quarter to every shave.</p>
+                </div>
+                <div class="text-amber-500 font-playfair text-4xl italic reveal-side">"More than a haircut."</div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="feature-card p-10 rounded-3xl relative overflow-hidden group hover:border-amber-600/50 transition-colors duration-500">
+                    <div class="text-6xl mb-6 group-hover:scale-110 transition-transform duration-500">✂️</div>
+                    <h3 class="text-2xl font-bold mb-4">Master Craftsmanship</h3>
+                    <p class="text-slate-500">Our barbers are artists with over 10 years of experience in vintage and modern styles.</p>
+                    <div class="absolute -bottom-4 -right-4 text-9xl font-black text-white/5">01</div>
+                </div>
+
+                <div class="feature-card p-10 rounded-3xl relative overflow-hidden group hover:border-amber-600/50 transition-colors duration-500">
+                    <div class="text-6xl mb-6 group-hover:scale-110 transition-transform duration-500">🥃</div>
+                    <h3 class="text-2xl font-bold mb-4">Premium Lounge</h3>
+                    <p class="text-slate-500">Enjoy a complementary drink in our industrial-themed lounge while you wait.</p>
+                    <div class="absolute -bottom-4 -right-4 text-9xl font-black text-white/5">02</div>
+                </div>
+
+                <div class="feature-card p-10 rounded-3xl relative overflow-hidden group hover:border-amber-600/50 transition-colors duration-500">
+                    <div class="text-6xl mb-6 group-hover:scale-110 transition-transform duration-500">🏙️</div>
+                    <h3 class="text-2xl font-bold mb-4">NQ Heritage</h3>
+                    <p class="text-slate-500">Deeply rooted in Manchester's most creative district since the beginning.</p>
+                    <div class="absolute -bottom-4 -right-4 text-9xl font-black text-white/5">03</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 px-6" id="booking">
+        <div class="max-w-4xl mx-auto border border-white/10 p-12 rounded-[3rem] bg-gradient-to-b from-white/5 to-transparent">
+            <h2 class="text-4xl font-bold mb-10 text-center uppercase tracking-widest">Book Your Session</h2>
+            <form class="grid md:grid-cols-2 gap-8">
+                <div class="space-y-2">
+                    <label class="text-xs uppercase text-amber-500 font-bold">Full Name</label>
+                    <input type="text" class="w-full bg-white/5 border-b border-white/20 p-4 outline-none focus:border-amber-600 transition">
+                </div>
+                <div class="space-y-2">
+                    <label class="text-xs uppercase text-amber-500 font-bold">Contact Number</label>
+                    <input type="tel" value="+44" class="w-full bg-white/5 border-b border-white/20 p-4 outline-none focus:border-amber-600 transition">
+                </div>
+                <button class="md:col-span-2 mt-8 bg-amber-600 py-6 rounded-full font-black text-xl hover:bg-amber-500 hover:scale-[1.02] transition transform active:scale-95">
+                    CONFIRM BOOKING
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // 1. Hero Entrance
+        const heroTl = gsap.timeline();
+        heroTl.to(".hero-title", { opacity: 1, scale: 1.2, duration: 1.5, ease: "expo.out" })
+              .to(".hero-subtitle", { opacity: 1, y: -20, duration: 1 }, "-=0.5");
+
+        // 2. Parallax Effect for Background
+        document.addEventListener("mousemove", (e) => {
+            const { clientX, clientY } = e;
+            const xPos = (clientX / window.innerWidth - 0.5) * 50;
+            const yPos = (clientY / window.innerHeight - 0.5) * 50;
+            
+            gsap.to(".float-element", { x: xPos, y: yPos, duration: 2, ease: "power2.out" });
+        });
+
+        // 3. Why Us Section Animations
+        // Reveal Text
+        gsap.from(".reveal-type", {
+            scrollTrigger: {
+                trigger: ".reveal-type",
+                start: "top 80%",
+            },
+            y: 100,
+            opacity: 0,
+            duration: 1.5,
+            ease: "expo.out"
+        });
+
+        // Feature Cards Stagger
+        gsap.from(".feature-card", {
+            scrollTrigger: {
+                trigger: ".feature-card",
+                start: "top 75%",
+            },
+            y: 80,
+            opacity: 0,
+            stagger: 0.2,
+            duration: 1,
+            ease: "power4.out"
+        });
+
+        // 4. Booking Section Zoom-in
+        gsap.from("#booking > div", {
+            scrollTrigger: {
+                trigger: "#booking",
+                start: "top 80%",
+            },
+            scale: 0.9,
+            opacity: 0,
+            duration: 1.5,
+            ease: "expo.out"
+        });
+
+        // Continuous floating animation for cards
+        gsap.to(".feature-card", {
+            y: -10,
+            duration: 2,
+            repeat: -1,
+            yoyo: true,
+            ease: "sine.inOut",
+            stagger: {
+                each: 0.3,
+                from: "random"
+            }
+        });
+    </script>
+</body>
+</html>
