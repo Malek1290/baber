@@ -1,160 +1,151 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NQ Barber | The Art of Grooming</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Playfair+Display:italic,wght@700&family=Inter:wght@300;400;900&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Inter', sans-serif; background-color: #050505; color: #e2e8f0; overflow-x: hidden; }
-        .font-oswald { font-family: 'Oswald', sans-serif; }
-        .font-playfair { font-family: 'Playfair Display', serif; }
-        
-        /* Floating Animation for background elements */
-        .float-element { pointer-events: none; position: absolute; filter: blur(60px); border-radius: 50%; opacity: 0.15; }
-        
-        .feature-card { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.05); }
-        .gold-gradient { background: linear-gradient(to right, #b45309, #fbbf24); background-clip: text; -webkit-text-fill-color: transparent; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070707" />
+  <title>NQ Barber — The Art of Grooming</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24..48,300,0,0&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{--ink:#070707;--paper:#eeeae1;--gold:#d6912e;--muted:#96938c;--line:rgba(255,255,255,.11)}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--ink);color:var(--paper);font-family:Inter,Arial,sans-serif;overflow-x:hidden}
+    a{color:inherit;text-decoration:none} button,input,select{font:inherit}.wrap{width:min(1180px,calc(100% - 40px));margin:auto}
+    .noise{position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E")}
+    .glow{position:absolute;border-radius:50%;filter:blur(85px);opacity:.2;pointer-events:none}.glow.one{width:34vw;height:34vw;background:#a96300;top:-10vw;left:-12vw}.glow.two{width:28vw;height:28vw;background:#163d67;right:-12vw;bottom:0}
+
+    header{position:fixed;inset:0 0 auto;z-index:40;height:88px;display:flex;align-items:center;border-bottom:1px solid transparent;transition:.35s;background:rgba(7,7,7,0)}
+    header.scrolled{height:72px;background:rgba(7,7,7,.78);backdrop-filter:blur(16px);border-color:var(--line)}
+    .nav{display:flex;align-items:center;justify-content:flex-end}.nav-links{display:flex;align-items:center;gap:34px;opacity:0;visibility:hidden}.nav-links a{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#b9b6af}.nav-links a:hover{color:var(--gold)}
+    .nav-book{padding:12px 19px;border:1px solid rgba(214,145,46,.55);border-radius:99px!important;color:var(--paper)!important}
+    .brand{position:fixed;z-index:60;left:50%;top:50%;transform:translate(-50%,-50%);font-family:Oswald,Impact,sans-serif;font-size:clamp(100px,16vw,230px);font-weight:700;letter-spacing:-.085em;line-height:.72;white-space:nowrap;will-change:left,top,transform,font-size}
+    .brand .dot{color:var(--gold)}.char{display:inline-block;will-change:transform,opacity;transform-origin:50% 100%}
+
+    .hero{min-height:100svh;position:relative;display:grid;align-items:end;padding:120px 0 66px;overflow:hidden}.hero-inner{display:flex;align-items:flex-end;justify-content:space-between;gap:50px;opacity:0;transform:translateY(20px)}
+    .eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;margin-bottom:13px}.hero-copy h1{font-family:Oswald,sans-serif;font-size:clamp(42px,6vw,82px);line-height:.96;letter-spacing:-.035em;margin:0;max-width:760px;text-transform:uppercase}.hero-copy h1 em{font-family:'Playfair Display',serif;font-weight:700;text-transform:none;color:var(--gold)}
+    .hero-aside{max-width:270px;color:var(--muted);font-size:14px;line-height:1.7}.scroll-mark{display:flex;align-items:center;gap:10px;margin-top:20px;color:#ddd;font-size:10px;letter-spacing:.2em;text-transform:uppercase}.scroll-mark i{display:block;width:48px;height:1px;background:var(--gold)}
+
+    section{position:relative}.why{padding:150px 0}.section-head{display:grid;grid-template-columns:1.4fr .6fr;gap:40px;align-items:end;margin-bottom:60px}.section-title{font-family:Oswald,sans-serif;font-size:clamp(58px,9vw,116px);line-height:.85;letter-spacing:-.045em;margin:0;text-transform:uppercase}.section-title .line{display:block;overflow:hidden}.section-title .gold{color:var(--gold)}.quote{font-family:'Playfair Display',serif;font-size:clamp(26px,3vw,43px);color:#c8c4ba;text-align:right;margin:0 0 6px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{position:relative;min-height:365px;padding:34px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012));overflow:hidden;transform-style:preserve-3d}.card:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(214,145,46,.12);filter:blur(50px);right:-80px;top:-90px;opacity:0;transition:.4s}.card:hover:before{opacity:1}.card-icon{width:66px;height:66px;border:1px solid rgba(214,145,46,.38);border-radius:18px;display:grid;place-items:center;color:var(--gold);margin-bottom:70px;background:rgba(214,145,46,.05)}.material-symbols-rounded{font-size:31px}.card h3{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:25px;letter-spacing:.01em;margin:0 0 12px}.card p{color:var(--muted);font-size:14px;line-height:1.75;margin:0;max-width:280px}.card-no{position:absolute;right:25px;bottom:5px;font-family:Oswald,sans-serif;font-size:75px;color:rgba(255,255,255,.035)}
+
+    .booking{padding:40px 0 150px}.booking-shell{border:1px solid var(--line);border-radius:34px;padding:clamp(30px,6vw,75px);background:radial-gradient(circle at 50% 0,rgba(214,145,46,.12),transparent 42%),rgba(255,255,255,.018)}.booking h2{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:clamp(40px,6vw,70px);text-align:center;letter-spacing:-.02em;margin:0 0 8px}.booking .lead{text-align:center;color:var(--muted);margin:0 0 48px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}.field label{display:block;color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin-bottom:9px}.field input,.field select{width:100%;border:0;border-bottom:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;padding:14px 3px;outline:none}.field input:focus,.field select:focus{border-color:var(--gold)}.field select option{background:#111}.submit{grid-column:1/-1;border:0;border-radius:99px;padding:21px;background:var(--gold);color:#080808;font-weight:900;letter-spacing:.1em;cursor:pointer;margin-top:18px;position:relative;overflow:hidden}.submit span{position:relative;z-index:2}.submit:after{content:"";position:absolute;inset:0;background:#f0b04e;transform:translateX(-101%);transition:.35s}.submit:hover:after{transform:none}
+    footer{border-top:1px solid var(--line);padding:28px 0;color:#777;font-size:11px;letter-spacing:.08em}.footer-row{display:flex;justify-content:space-between}
+
+    @media(max-width:800px){header{height:70px}.nav-links a:not(.nav-book){display:none}.brand{font-size:clamp(80px,29vw,150px)}.hero{padding-bottom:42px}.hero-inner{display:block}.hero-aside{margin-top:28px}.section-head{grid-template-columns:1fr}.quote{text-align:left}.cards{grid-template-columns:1fr}.card{min-height:315px}.card-icon{margin-bottom:38px}.form-grid{grid-template-columns:1fr}.submit{grid-column:auto}.why{padding:110px 0}.footer-row{gap:15px;flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.char{transform:none!important;opacity:1!important}.brand{transition:none}.hero-inner,.nav-links{opacity:1!important;transform:none!important;visibility:visible!important}}
+  </style>
 </head>
 <body>
+  <div class="noise"></div>
+  <header id="siteHeader">
+    <div class="wrap nav">
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#why-us">Why us</a><a href="#booking">Services</a><a href="#booking" class="nav-book">Book now</a>
+      </nav>
+    </div>
+  </header>
 
-    <div class="float-element w-96 h-96 bg-amber-600 top-20 -left-20"></div>
-    <div class="float-element w-80 h-80 bg-blue-900 bottom-20 -right-20"></div>
+  <div class="brand split-brand" aria-label="NQ.B">NQ<span class="dot">.</span>B</div>
 
-    <section class="h-screen flex items-center justify-center relative overflow-hidden">
-        <div class="text-center z-10 hero-container">
-            <h1 class="text-8xl md:text-[12rem] font-black tracking-tighter leading-none opacity-0 hero-title">
-                NQ<span class="text-amber-600">.</span>B
-            </h1>
-            <p class="text-xl md:text-2xl font-light tracking-[1em] uppercase mt-4 opacity-0 hero-subtitle">Manchester Original</p>
+  <main>
+    <section class="hero">
+      <div class="glow one"></div><div class="glow two"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow">Manchester · Northern Quarter</div>
+          <h1>Sharp cuts.<br><em>Quiet confidence.</em></h1>
         </div>
+        <div class="hero-aside">Precision grooming, proper conversation and a chair that always feels like yours.
+          <div class="scroll-mark"><i></i> Explore the craft</div>
+        </div>
+      </div>
     </section>
 
-    <section class="py-32 px-6 relative" id="why-us">
-        <div class="max-w-7xl mx-auto">
-            <div class="flex flex-col md:flex-row items-end justify-between mb-20 gap-8">
-                <div class="md:w-2/3">
-                    <h2 class="text-6xl md:text-8xl font-black font-oswald mb-6 reveal-type">WHY <br><span class="text-amber-600">CHOOSING US?</span></h2>
-                    <p class="text-slate-400 text-xl max-w-xl">We don't just cut hair; we curate confidence. Located in 121 Oldham St, we bring the soul of the Northern Quarter to every shave.</p>
-                </div>
-                <div class="text-amber-500 font-playfair text-4xl italic reveal-side">"More than a haircut."</div>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-6">
-                <div class="feature-card p-10 rounded-3xl relative overflow-hidden group hover:border-amber-600/50 transition-colors duration-500">
-                    <div class="text-6xl mb-6 group-hover:scale-110 transition-transform duration-500">✂️</div>
-                    <h3 class="text-2xl font-bold mb-4">Master Craftsmanship</h3>
-                    <p class="text-slate-500">Our barbers are artists with over 10 years of experience in vintage and modern styles.</p>
-                    <div class="absolute -bottom-4 -right-4 text-9xl font-black text-white/5">01</div>
-                </div>
-
-                <div class="feature-card p-10 rounded-3xl relative overflow-hidden group hover:border-amber-600/50 transition-colors duration-500">
-                    <div class="text-6xl mb-6 group-hover:scale-110 transition-transform duration-500">🥃</div>
-                    <h3 class="text-2xl font-bold mb-4">Premium Lounge</h3>
-                    <p class="text-slate-500">Enjoy a complementary drink in our industrial-themed lounge while you wait.</p>
-                    <div class="absolute -bottom-4 -right-4 text-9xl font-black text-white/5">02</div>
-                </div>
-
-                <div class="feature-card p-10 rounded-3xl relative overflow-hidden group hover:border-amber-600/50 transition-colors duration-500">
-                    <div class="text-6xl mb-6 group-hover:scale-110 transition-transform duration-500">🏙️</div>
-                    <h3 class="text-2xl font-bold mb-4">NQ Heritage</h3>
-                    <p class="text-slate-500">Deeply rooted in Manchester's most creative district since the beginning.</p>
-                    <div class="absolute -bottom-4 -right-4 text-9xl font-black text-white/5">03</div>
-                </div>
-            </div>
+    <section class="why" id="why-us">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="section-title split-lines"><span class="line">Why</span><span class="line gold">choose us?</span></h2>
+          <p class="quote">“More than a haircut.”</p>
         </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon"><span class="material-symbols-rounded">content_cut</span></div>
+            <h3>Master Craftsmanship</h3><p>Artists with over ten years of experience across classic, vintage and modern styles.</p><b class="card-no">01</b>
+          </article>
+          <article class="card">
+            <div class="card-icon"><span class="material-symbols-rounded">local_bar</span></div>
+            <h3>Premium Lounge</h3><p>Enjoy a complimentary drink in our industrial lounge while we get your chair ready.</p><b class="card-no">02</b>
+          </article>
+          <article class="card">
+            <div class="card-icon"><span class="material-symbols-rounded">location_city</span></div>
+            <h3>NQ Heritage</h3><p>Rooted at 121 Oldham Street, in the heart of Manchester’s most creative district.</p><b class="card-no">03</b>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section class="py-32 px-6" id="booking">
-        <div class="max-w-4xl mx-auto border border-white/10 p-12 rounded-[3rem] bg-gradient-to-b from-white/5 to-transparent">
-            <h2 class="text-4xl font-bold mb-10 text-center uppercase tracking-widest">Book Your Session</h2>
-            <form class="grid md:grid-cols-2 gap-8">
-                <div class="space-y-2">
-                    <label class="text-xs uppercase text-amber-500 font-bold">Full Name</label>
-                    <input type="text" class="w-full bg-white/5 border-b border-white/20 p-4 outline-none focus:border-amber-600 transition">
-                </div>
-                <div class="space-y-2">
-                    <label class="text-xs uppercase text-amber-500 font-bold">Contact Number</label>
-                    <input type="tel" value="+44" class="w-full bg-white/5 border-b border-white/20 p-4 outline-none focus:border-amber-600 transition">
-                </div>
-                <button class="md:col-span-2 mt-8 bg-amber-600 py-6 rounded-full font-black text-xl hover:bg-amber-500 hover:scale-[1.02] transition transform active:scale-95">
-                    CONFIRM BOOKING
-                </button>
-            </form>
-        </div>
+    <section class="booking" id="booking">
+      <div class="wrap"><div class="booking-shell">
+        <h2>Book your session</h2><p class="lead">Choose your time. We’ll take care of the rest.</p>
+        <form class="form-grid" onsubmit="event.preventDefault(); this.querySelector('.submit span').textContent='REQUEST RECEIVED';">
+          <div class="field"><label for="name">Full name</label><input id="name" type="text" placeholder="Your name" required></div>
+          <div class="field"><label for="phone">Contact number</label><input id="phone" type="tel" value="+44 " required></div>
+          <div class="field"><label for="service">Service</label><select id="service"><option>Haircut</option><option>Haircut + Beard</option><option>Hot Towel Shave</option></select></div>
+          <div class="field"><label for="date">Preferred date</label><input id="date" type="date" required></div>
+          <button class="submit" type="submit"><span>CONFIRM BOOKING</span></button>
+        </form>
+      </div></div>
     </section>
+  </main>
 
-    <script>
-        gsap.registerPlugin(ScrollTrigger);
+  <footer><div class="wrap footer-row"><span>© 2026 NQ BARBER</span><span>121 OLDHAM ST · MANCHESTER</span></div></footer>
 
-        // 1. Hero Entrance
-        const heroTl = gsap.timeline();
-        heroTl.to(".hero-title", { opacity: 1, scale: 1.2, duration: 1.5, ease: "expo.out" })
-              .to(".hero-subtitle", { opacity: 1, y: -20, duration: 1 }, "-=0.5");
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+  <script>
+    // Lightweight SplitText alternative (no paid plugin required)
+    function splitCharacters(el){
+      [...el.childNodes].forEach(node=>{
+        if(node.nodeType===3){
+          const frag=document.createDocumentFragment();
+          [...node.textContent].forEach(c=>{const s=document.createElement('span');s.className='char';s.innerHTML=c===' '?'&nbsp;':c;frag.appendChild(s)});
+          node.replaceWith(frag);
+        }else if(node.nodeType===1){splitCharacters(node)}
+      });
+    }
+    const brand=document.querySelector('.split-brand'); splitCharacters(brand);
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        // 2. Parallax Effect for Background
-        document.addEventListener("mousemove", (e) => {
-            const { clientX, clientY } = e;
-            const xPos = (clientX / window.innerWidth - 0.5) * 50;
-            const yPos = (clientY / window.innerHeight - 0.5) * 50;
-            
-            gsap.to(".float-element", { x: xPos, y: yPos, duration: 2, ease: "power2.out" });
-        });
+    if(window.gsap && !reduce){
+      gsap.registerPlugin(ScrollTrigger);
+      const chars=brand.querySelectorAll('.char');
+      gsap.set(chars,{opacity:0,y:110,rotateX:-80});
+      gsap.timeline({defaults:{ease:'expo.out'}})
+        .to(chars,{opacity:1,y:0,rotateX:0,duration:1.25,stagger:.08})
+        .to(brand,{left:20,top:27,x:0,y:0,fontSize:31,letterSpacing:'-.055em',duration:1.35,ease:'expo.inOut'},'+=.35')
+        .to('.nav-links',{autoAlpha:1,duration:.65},'-=.45')
+        .to('.hero-inner',{opacity:1,y:0,duration:1.05},'-=.6');
 
-        // 3. Why Us Section Animations
-        // Reveal Text
-        gsap.from(".reveal-type", {
-            scrollTrigger: {
-                trigger: ".reveal-type",
-                start: "top 80%",
-            },
-            y: 100,
-            opacity: 0,
-            duration: 1.5,
-            ease: "expo.out"
-        });
+      gsap.from('.section-title .line',{scrollTrigger:{trigger:'.section-title',start:'top 82%'},yPercent:115,duration:1.15,stagger:.12,ease:'power4.out'});
+      gsap.from('.quote',{scrollTrigger:{trigger:'.section-head',start:'top 78%'},x:60,opacity:0,duration:1,ease:'power3.out'});
+      gsap.from('.card',{scrollTrigger:{trigger:'.cards',start:'top 80%'},y:85,opacity:0,rotateX:8,duration:1.05,stagger:.16,ease:'power4.out'});
+      gsap.from('.booking-shell',{scrollTrigger:{trigger:'.booking',start:'top 76%'},scale:.93,opacity:0,duration:1.2,ease:'expo.out'});
+      gsap.to('.glow.one',{x:100,y:160,scrollTrigger:{trigger:'body',start:'top top',end:'bottom bottom',scrub:1.5}});
+    }else{brand.style.cssText+='left:20px;top:27px;transform:none;font-size:31px';document.querySelector('.nav-links').style.cssText='opacity:1;visibility:visible';document.querySelector('.hero-inner').style.cssText='opacity:1;transform:none'}
 
-        // Feature Cards Stagger
-        gsap.from(".feature-card", {
-            scrollTrigger: {
-                trigger: ".feature-card",
-                start: "top 75%",
-            },
-            y: 80,
-            opacity: 0,
-            stagger: 0.2,
-            duration: 1,
-            ease: "power4.out"
-        });
-
-        // 4. Booking Section Zoom-in
-        gsap.from("#booking > div", {
-            scrollTrigger: {
-                trigger: "#booking",
-                start: "top 80%",
-            },
-            scale: 0.9,
-            opacity: 0,
-            duration: 1.5,
-            ease: "expo.out"
-        });
-
-        // Continuous floating animation for cards
-        gsap.to(".feature-card", {
-            y: -10,
-            duration: 2,
-            repeat: -1,
-            yoyo: true,
-            ease: "sine.inOut",
-            stagger: {
-                each: 0.3,
-                from: "random"
-            }
-        });
-    </script>
+    // Anime.js handles micro-interactions and pointer-driven card depth.
+    if(window.anime && !reduce){
+      document.querySelectorAll('.card').forEach(card=>{
+        card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),rx=(e.clientY-r.top-r.height/2)/-24,ry=(e.clientX-r.left-r.width/2)/24;anime({targets:card,rotateX:rx,rotateY:ry,translateY:-7,duration:450,easing:'easeOutExpo'})});
+        card.addEventListener('pointerleave',()=>anime({targets:card,rotateX:0,rotateY:0,translateY:0,duration:700,easing:'easeOutElastic(1,.55)'}));
+      });
+      anime({targets:'.glow.two',translateX:[-30,30],translateY:[20,-20],direction:'alternate',loop:true,duration:5000,easing:'easeInOutSine'});
+    }
+    addEventListener('scroll',()=>document.querySelector('header').classList.toggle('scrolled',scrollY>50),{passive:true});
+  </script>
 </body>
 </html>
